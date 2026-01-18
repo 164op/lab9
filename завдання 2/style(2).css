@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 20px;
+}
+
+.chat-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.message {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.message.left {
+    justify-content: flex-start;
+}
+.message.right {
+    justify-content: flex-end;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 80px;
+}
+
+.message.left .user-info {
+    align-items: flex-start;
+}
+
+.message.right .user-info {
+    align-items: flex-end;
+}
+
+.username {
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+.timestamp {
+    font-size: 13px;
+    color: #888;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.message-bubble {
+    padding: 14px 18px;
+    line-height: 1.5;
+    font-size: 16px;
+    max-width: 600px;
+}
+
+.message.left .message-bubble {
+    background: #ffcdd2;
+    border-radius: 20px 20px 20px 0;
+    color: #333;
+}
+
+.message.right .message-bubble {
+    background: #b3e5fc;
+    border-radius: 20px 20px 0 20px;
+    color: #333;
+}
+
+@media (max-width: 768px) {
+
+    .message.right {
+        justify-content: flex-start;
+    }
+
+    .message {
+        align-items: center;
+    }
+    .user-info {
+        align-self: flex-start;
+    }
+    .message.right .message-bubble {
+        order: 2;
+    }
+    
+    .message.right .avatar {
+        order: 1;
+    }
+    
+    .message.right .user-info {
+        order: 0;
+        align-items: flex-start;
+    }
+}
+@media (max-width: 600px) {
+    .user-info {
+        display: none;
+    }
+    
+    .avatar {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .message-bubble {
+        max-width: 400px;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+    
+    .message {
+        gap: 10px;
+    }
+}

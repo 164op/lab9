@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: left;
+    color: #333;
+    margin-bottom: 40px;
+    font-size: 2em;
+    font-family: 'Arial', sans-serif;
+    font-weight: 700;
+}
+
+/* Десктоп версія (більше 1024px) */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(2, 250px);
+    gap: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    grid-column: span 1;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Елемент що займає 2 колонки по горизонталі */
+.gallery-item.large {
+    grid-column: span 2;
+}
+
+/* Елемент що займає 2 колонки по горизонталі і 2 ряди по вертикалі */
+.gallery-item.large-vertical {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    padding: 30px 20px 20px;
+    transition: background 0.3s ease;
+}
+
+.gallery-item:hover .overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.activity-name {
+    color: white;
+    font-size: 1.4em;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Планшети (768px - 1024px) */
+@media (max-width: 1024px) {
+    .gallery {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: 300px 150px;
+        gap: 15px;
+    }
+    
+    /* Tennis - 2 колонки, 1 ряд */
+    .gallery-item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: 1;
+    }
+    
+    /* Hiking - 1 колонка, 1 ряд */
+    .gallery-item.large-vertical {
+        grid-column: span 1;
+        grid-row: 1;
+    }
+    
+    /* Running - 1 колонка, 2 ряди */
+    .gallery-item:nth-child(3) {
+        grid-column: span 1;
+        grid-row: 1 / 3;
+    }
+    
+    /* Cycling - 1 колонка, 2 ряди */
+    .gallery-item:nth-child(4) {
+        grid-column: span 1;
+        grid-row: 1 / 3;
+    }
+    
+    /* Yoga - 1 колонка, 1 ряд */
+    .gallery-item:nth-child(5) {
+        grid-column: span 1;
+        grid-row: 2;
+    }
+    
+    /* Swimming - 2 колонки, 1 ряд */
+    .gallery-item.large {
+        grid-column: span 2;
+        grid-row: 2;
+    }
+}
+
+/* Малі планшети (610px - 768px) */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(4, 180px);
+        gap: 15px;
+    }
+    
+    /* Tennis - 1 колонка, 2 ряди */
+    .gallery-item:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+    
+    /* Hiking - 1 колонка, 1 ряд */
+    .gallery-item.large-vertical {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    
+    /* Running - 1 колонка, 1 ряд */
+    .gallery-item:nth-child(3) {
+        grid-column: 1;
+        grid-row: 3;
+    }
+    
+    /* Cycling - 1 колонка, 2 ряди */
+    .gallery-item:nth-child(4) {
+        grid-column: 2;
+        grid-row: 2 / 4;
+    }
+    
+    /* Yoga - 1 колонка, 1 ряд */
+    .gallery-item:nth-child(5) {
+        grid-column: 1;
+        grid-row: 4;
+    }
+    
+    /* Swimming - 1 колонка, 1 ряд */
+    .gallery-item.large {
+        grid-column: 2;
+        grid-row: 4;
+    }
+}
+
+/* Мобільні пристрої (менше 610px) */
+@media (max-width: 610px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 15px;
+    }
+    
+    .gallery-item,
+    .gallery-item.large,
+    .gallery-item.large-vertical,
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(3),
+    .gallery-item:nth-child(4),
+    .gallery-item:nth-child(5) {
+        grid-column: span 1;
+        grid-row: span 1;
+        height: 250px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 30px;
+    }
+}
